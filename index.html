@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>いとこの長靴 - 教科書全文テキスト</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ==================== BASE STYLES ==================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f7f9fa;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            color: #2c353f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Container responsive design */
+        .reader-container {
+            background-color: #fffefb;
+            border: 2px solid #f2e6cf;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(139, 92, 26, 0.06);
+            width: 100%;
+            max-width: 900px;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Soft Watercolor-like Background Blobs */
+        .reader-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(254, 215, 170, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(186, 230, 253, 0.3) 0%, transparent 40%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .reader-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================== HEADER & TITLE ==================== */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px dashed #f2e6cf;
+            padding-bottom: 30px;
+        }
+
+        .meta-lesson {
+            font-size: 16px;
+            color: #f97316;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-block;
+            background-color: #fff7ed;
+            padding: 4px 16px;
+            border-radius: 20px;
+            border: 1px solid #ffedd5;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 900;
+            color: #1e293b;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .title-sub {
+            font-size: 18px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* ==================== CONTROLS ==================== */
+        .control-panel {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 45px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+            color: #475569;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .btn:hover {
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .btn.active {
+            background-color: #f97316;
+            border-color: #f97316;
+            color: #ffffff;
+        }
+
+        .btn.active-vocab {
+            background-color: #0ea5e9;
+            border-color: #0ea5e9;
+            color: #ffffff;
+        }
+
+        /* ==================== STORY PARAGRAPHS ==================== */
+        .story-body {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .paragraph-card {
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(242, 230, 207, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .paragraph-card:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-color: #f2e6cf;
+            box-shadow: 0 8px 20px rgba(139, 92, 26, 0.04);
+        }
+
+        /* Japanese text formatting - Fluid typography */
+        .japanese-text {
+            font-size: 22px;
+            line-height: 2.5;
+            color: #2c353f;
+            font-weight: 500;
+            text-align: justify;
+            word-break: break-all;
+        }
+
+        /* Hide furigana logic */
+        .hide-furigana rt {
+            display: none !important;
+        }
+
+        /* Translation box formatting */
+        .translation-box {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #e2e8f0;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #4b5563;
+            font-weight: 400;
+            text-align: justify;
+            display: none;
+        }
+
+        .translation-box.show {
+            display: block;
+        }
+
+        /* Vocabulary section formatting */
+        .vocab-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #e2e8f0;
+            display: none;
+        }
+
+        .vocab-section.show {
+            display: block;
+        }
+
+        .vocab-title-inner {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0ea5e9;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Responsive Table & Cards system */
+        .table-wrapper {
+            width: 100%;
+        }
+
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 15px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .vocab-table th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .vocab-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+        }
+
+        .vocab-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .vocab-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .japanese-word {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .reading-word {
+            color: #64748b;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+        }
+
+        .paragraph-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        /* ==================== RESPONSIVE MEDIA QUERIES (HP & TABLET) ==================== */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .reader-container {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+
+            header {
+                margin-bottom: 25px;
+                padding-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .title-sub {
+                font-size: 14px;
+            }
+
+            .control-panel {
+                gap: 8px;
+                margin-bottom: 30px;
+            }
+
+            .btn {
+                padding: 8px 14px;
+                font-size: 13px;
+                border-radius: 10px;
+                flex: 1 1 calc(50% - 8px); /* Buttons split equally on mobile screens */
+                justify-content: center;
+            }
+
+            .btn#toggleVocab {
+                flex: 1 1 100%; /* Vocab button goes full width on mobile */
+            }
+
+            .paragraph-card {
+                padding: 20px 15px;
+                border-radius: 16px;
+                gap: 25px;
+            }
+
+            .japanese-text {
+                font-size: 19px;
+                line-height: 2.6; /* Higher line height for ruby readability on small screens */
+            }
+
+            .translation-box {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            /* Transform Table into clean responsive stacked rows for Mobile screens */
+            .vocab-table, .vocab-table thead, .vocab-table tbody, .vocab-table th, .vocab-table td, .vocab-table tr {
+                display: block;
+            }
+
+            .vocab-table {
+                border: none;
+                background: transparent;
+            }
+
+            .vocab-table thead {
+                display: none; /* Hide header row on mobile */
+            }
+
+            .vocab-table tr {
+                background-color: #ffffff !important;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                margin-bottom: 10px;
+                padding: 12px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+            }
+
+            .vocab-table td {
+                border: none;
+                padding: 4px 0;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .vocab-table td:nth-child(1) {
+                border-bottom: 1px dashed #f1f5f9;
+                padding-bottom: 6px;
+                margin-bottom: 4px;
+            }
+
+            .japanese-word {
+                font-size: 17px;
+            }
+
+            .reading-word::before {
+                content: 'Cara baca: ';
+                font-size: 12px;
+                color: #94a3b8;
+                font-family: 'Zen Maru Gothic', sans-serif;
+            }
+
+            .vocab-table td:nth-child(3)::before {
+                content: 'Arti: ';
+                font-size: 12px;
+                color: #94a3b8;
+                font-weight: 700;
+                margin-bottom: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="reader-container">
+    <header>
+        <span class="meta-lesson">第46課 • 本文</span>
+        <h1>いとこの長靴</h1>
+        <p class="title-sub">Itoko no Nagagutsu — Sepatu Bot Sepupu</p>
+    </header>
+
+    <div class="control-panel">
+        <button class="btn active" id="toggleFurigana" onclick="toggleFurigana()">
+            <i class="fa-solid fa-language"></i> Furigana: ON
+        </button>
+        <button class="btn" id="toggleTranslation" onclick="toggleTranslation()">
+            <i class="fa-solid fa-paragraph"></i> Terjemahan: OFF
+        </button>
+        <button class="btn" id="toggleVocab" onclick="toggleVocab()">
+            <i class="fa-solid fa-book-open"></i> Kosakata: OFF
+        </button>
+    </div>
+
+    <div class="story-body" id="storyBody">
+        
+        <div class="paragraph-card">
+            <span class="paragraph-badge">PARAGRAF 1</span>
+            
+            <p class="japanese-text">
+                <ruby>僕<rt>ぼく</rt></ruby>は３<ruby>歳<rt>さい</rt></ruby>のとき、パトカーに<ruby>乗<rt>の</rt></ruby>ったことがあります。<ruby>冬<rt>ふゆ</rt></ruby>のある<ruby>日<rt>ひ</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>でした。<ruby>友達<rt>ともだち</rt></ruby>の<ruby>健<rt>けん</rt></ruby>ちゃんの<ruby>家<rt>いえ</rt></ruby>へ<ruby>遊び<rt>あそ</rt></ruby>に<ruby>行<rt>い</rt></ruby>こうと<ruby>思い<rt>おも</rt></ruby>ました。<ruby>母<rt>はは</rt></ruby>は<ruby>弟<rt>おとうと</rt></ruby>の<ruby>世話<rt>せわ</rt></ruby>で<ruby>忙<rt>いそが</rt></ruby>しそうでしたから、<ruby>僕<rt>ぼく</rt></ruby>は「<ruby>健<rt>けん</rt></ruby>ちゃんのうちへ<ruby>行く<rt>いく</rt></ruby。」と言いて<ruby>一人<rt>ひとり</rt></ruby>で<ruby>出かけ<rt>でかけ</rt></ruby>ました。お<ruby>古<rt>ふる</rt></ruby>の<ruby>長靴<rt>ながぐつ</rt></ruby>をはいていました。いとこが<ruby>大きく<rt>おおきく</rt></ruby>なって、はけなくなったので、くれたのです。もらったばかりで、うれしかったのをよく<ruby>覚え<rt>おぼ</rt></ruby>ています。
+            </p>
+            
+            <div class="translation-box">
+                Ketika saya berusia 3 tahun, saya pernah naik mobil polisi. Saat itu adalah suatu sore di hari musim dingin. Saya berniat pergi bermain ke rumah teman saya, Ken-chan. Karena ibu tampaknya sibuk mengurus adik laki-laki saya, saya berkata, "Saya mau pergi ke rumah Ken-chan," lalu pergi keluar sendirian. Saya memakai sepatu bot bekas (lungsuran). Karena sepupu saya sudah besar dan tidak bisa memakainya lagi, dia memberikannya kepada saya. Saya ingat betul bahwa saya sangat senang karena baru saja menerimanya.
+            </div>
+            
+            <div class="vocab-section">
+                <div class="vocab-title-inner"><i class="fa-solid fa-list-check"></i> Kosakata Paragraf 1:</div>
+                <div class="table-wrapper">
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th>Kata</th>
+                                <th>Cara Baca</th>
+                                <th>Arti Indonesia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="japanese-word">僕</span></td><td><span class="reading-word">ぼく (boku)</span></td><td>Saya (laki-laki)</td></tr>
+                            <tr><td><span class="japanese-word">～のとき</span></td><td><span class="reading-word">~ no toki</span></td><td>Ketika / pada saat ~</td></tr>
+                            <tr><td><span class="japanese-word">パトカー</span></td><td><span class="reading-word">patokaa</span></td><td>Mobil polisi</td></tr>
+                            <tr><td><span class="japanese-word">乗った</span></td><td><span class="reading-word">のった (notta)</span></td><td>Naik (lampau)</td></tr>
+                            <tr><td><span class="japanese-word">冬</span></td><td><span class="reading-word">ふゆ (fuyu)</span></td><td>Musim dingin</td></tr>
+                            <tr><td><span class="japanese-word">午後</span></td><td><span class="reading-word">ごご (gogo)</span></td><td>Sore hari</td></tr>
+                            <tr><td><span class="japanese-word">友達</span></td><td><span class="reading-word">ともだち (tomodachi)</span></td><td>Teman</td></tr>
+                            <tr><td><span class="japanese-word">お古</span></td><td><span class="reading-word">おふる (ofuru)</span></td><td>Barang bekas / lungsuran</td></tr>
+                            <tr><td><span class="japanese-word">長靴</span></td><td><span class="reading-word">ながぐつ (nagagutsu)</span></td><td>Sepatu bot</td></tr>
+                            <tr><td><span class="japanese-word">覚えています</span></td><td><span class="reading-word">おぼえています (oboete imasu)</span></td><td>Ingat / mengingat</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="paragraph-card">
+            <span class="paragraph-badge">PARAGRAF 2</span>
+            
+            <p class="japanese-text">
+                <ruby>健<rt>けん</rt></ruby>ちゃんのうちは<ruby>隣<rt>となり</rt></ruby>の<ruby>建物<rt>たてもの</rt></ruby>の５<ruby>階<rt>かい</rt></ruby>で、<ruby>建物<rt>たてもの</rt></ruby>は<ruby>入り口<rt>いりぐち</rt></ruby>が４つもありました。ぼくは<ruby>何回<rt>なんかい</rt></ruby>も<ruby>遊び<rt>あそ</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったことがあるのに、どれかよくわかりませんでした。「<ruby>右<rt>みぎ</rt></ruby>から２つ<ruby>目<rt>め</rt></ruby>の<ruby>入り口<rt>いりぐち</rt></ruby>のはずだ」と<ruby>思っ<rt>おも</rt></ruby>て、５<ruby>階<rt>かい</rt></ruby>まで<ruby>頑張っ<rt>がんば</rt></ruby>て<ruby>登り<rt>のぼ</rt></ruby>ました。ドアをノックしましたが、ドアを<ruby>開け<rt>あけ</rt></ruby>た<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>全然<rt>ぜんぜん</rt></ruby>知らない<ruby>人<rt>ひと</rt></ruby>でした。「<ruby>健<rt>けん</rt></ruby>ちゃんと<ruby>遊ぶ<rt>あそ</rt></ruby>。」と言いましたが、その<ruby>人<rt>ひと</rt></ruby>は<ruby>健<rt>けん</rt></ruby>ちゃんを<ruby>知り<rt>し</rt></ruby>ませんでした。ここに<ruby>引っ越し<rt>ひっこし</rt></ruby>たばかりだったのです。
+            </p>
+            
+            <div class="translation-box">
+                Rumah Ken-chan berada di lantai 5 gedung sebelah, dan gedung itu memiliki sampai 4 pintu masuk. Padahal saya sudah berkali-kali pergi bermain ke sana, tetapi saya tidak tahu pasti pintu yang mana. Sambil berpikir, "Seharusnya pintu masuk kedua dari kanan," saya pun berjuang memanjat (tangga) sampai ke lantai 5. Saya mengetuk pintu, tetapi wanita yang membuka pintu adalah orang yang sama sekali tidak saya kenal. Saya berkata, "Mau bermain dengan Ken-chan," tetapi orang itu tidak mengenal Ken-chan. Ternyata dia baru saja pindah ke sana.
+            </div>
+            
+            <div class="vocab-section">
+                <div class="vocab-title-inner"><i class="fa-solid fa-list-check"></i> Kosakata Paragraf 2:</div>
+                <div class="table-wrapper">
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th>Kata</th>
+                                <th>Cara Baca</th>
+                                <th>Arti Indonesia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="japanese-word">隣</span></td><td><span class="reading-word">となり (tonari)</span></td><td>Sebelah / tetangga</td></tr>
+                            <tr><td><span class="japanese-word">建物</span></td><td><span class="reading-word">たてもの (tatemono)</span></td><td>Gedung / bangunan</td></tr>
+                            <tr><td><span class="japanese-word">入り口</span></td><td><span class="reading-word">いりぐち (iriguchi)</span></td><td>Pintu masuk</td></tr>
+                            <tr><td><span class="japanese-word">何回も</span></td><td><span class="reading-word">なんかいも (nankai mo)</span></td><td>Berkali-kali</td></tr>
+                            <tr><td><span class="japanese-word">はずだ</span></td><td><span class="reading-word">hazu da</span></td><td>Seharusnya / pastinya</td></tr>
+                            <tr><td><span class="japanese-word">頑張って</span></td><td><span class="reading-word">がんばって (ganbatte)</span></td><td>Berjuang / berusaha keras</td></tr>
+                            <tr><td><span class="japanese-word">全然</span></td><td><span class="reading-word">ぜんぜん (zenzen)</span></td><td>Sama sekali (tidak)</td></tr>
+                            <tr><td><span class="japanese-word">引っ越した</span></td><td><span class="reading-word">ひっこした (hikkoshita)</span></td><td>Pindah rumah (lampau)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="paragraph-card">
+            <span class="paragraph-badge">PARAGRAF 3</span>
+            
+            <p class="japanese-text">
+                <ruby>名前<rt>なまえ</rt></ruby>を<ruby>聞き<rt>き</rt></ruby>かれたので、「みのる」と<ruby>答え<rt>こたえ</rt></ruby>ました。<ruby>家<rt>いえ</rt></ruby>はどこか、<ruby>父<rt>ちち</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>か<ruby>聞き<rt>き</rt></ruby>かれましたが、<ruby>僕<rt>ぼく</rt></ruby>は<ruby>答え<rt>こたえ</rt></ruby>られませんでした。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>僕<rt>ぼく</rt></ruby>の<ruby>服<rt>ふく</rt></ruby>や<ruby>長靴<rt>ながぐつ</rt></ruby>を<ruby>調べ<rt>しらべ</rt></ruby>て、<ruby>長靴<rt>ながぐつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にいとこの<ruby>名前<rt>なまえ</rt></ruby>が<ruby>書い<rt>かい</rt></ruby>てあるのを<ruby>見つけ<rt>みつけ</rt></ruby>ました。でもその<ruby>名前<rt>なまえ</rt></ruby>は<ruby>僕<rt>ぼく</rt></ruby>が<ruby>言っ<rt>いっ</rt></ruby>たのと<ruby>違う<rt>ちがう</rt></ruby>し、<ruby>住所<rt>じゅうしょ</rt></ruby>もないので、<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>僕<rt>ぼく</rt></ruby>を<ruby>近く<rt>ちかく</rt></ruby>の<ruby>交番<rt>こうばん</rt></ruby>へ<ruby>連れて<rt>つれて</rt></ruby><ruby>行き<rt>い</rt></ruby>ました。
+            </p>
+            
+            <div class="translation-box">
+                Karena ditanya nama, saya menjawab, "Minoru." Saya ditanya di mana rumah saya dan siapa nama ayah saya, tetapi saya tidak bisa menjawabnya. Wanita itu memeriksa pakaian dan sepatu bot saya, lalu menemukan ada nama sepupu saya tertulis di dalam sepatu bot tersebut. Namun karena nama itu berbeda dengan yang saya ucapkan dan tidak ada alamatnya, wanita itu membawa saya ke pos polisi (koban) terdekat.
+            </div>
+            
+            <div class="vocab-section">
+                <div class="vocab-title-inner"><i class="fa-solid fa-list-check"></i> Kosakata Paragraf 3:</div>
+                <div class="table-wrapper">
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th>Kata</th>
+                                <th>Cara Baca</th>
+                                <th>Arti Indonesia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="japanese-word">名前</span></td><td><span class="reading-word">なまえ (namae)</span></td><td>Nama</td></tr>
+                            <tr><td><span class="japanese-word">聞かれた</span></td><td><span class="reading-word">きかれた (kikareta)</span></td><td>Ditanya (pasif)</td></tr>
+                            <tr><td><span class="japanese-word">答えられました</span></td><td><span class="reading-word">こたえられました (kotaeraremashita)</span></td><td>Bisa menjawab</td></tr>
+                            <tr><td><span class="japanese-word">調べて</span></td><td><span class="reading-word">しらべて (shirabete)</span></td><td>Memeriksa</td></tr>
+                            <tr><td><span class="japanese-word">違う</span></td><td><span class="reading-word">ちがう (chigau)</span></td><td>Berbeda / salah</td></tr>
+                            <tr><td><span class="japanese-word">住所</span></td><td><span class="reading-word">じゅうしょ (juusho)</span></td><td>Alamat</td></tr>
+                            <tr><td><span class="japanese-word">交番</span></td><td><span class="reading-word">こうばん (kouban)</span></td><td>Pos polisi (koban)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="paragraph-card">
+            <span class="paragraph-badge">PARAGRAF 4</span>
+            
+            <p class="japanese-text">
+                <ruby>警官<rt>けいかん</rt></ruby>が<ruby>名前<rt>なまえ</rt></ruby>とうちを<ruby>聞き<rt>き</rt></ruby>ました。<ruby>僕<rt>ぼく</rt></ruby>は<ruby>名前<rt>なまえ</rt></ruby>を<ruby>教え<rt>おしえ</rt></ruby>ましたが、<ruby>警官<rt>けいかん</rt></ruby>も<ruby>長靴<rt>ながぐつ</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>を<ruby>見て<rt>みて</rt></ruby>、<ruby>信じて<rt>しんじて</rt></ruby>くれませんでした。<ruby>僕<rt>ぼく</rt></ruby>はパトカーで<ruby>警察署<rt>けいさつしょ</rt></ruby>へ<ruby>連れて<rt>つれて</rt></ruby><ruby>行かれ<rt>いかれ</rt></ruby>ました。ほかの<ruby>警官<rt>けいかん</rt></ruby>がまた<ruby>同じ<rt>おなじ</rt></ruby><ruby>質問<rt>しつもん</rt></ruby>をしましたが、<ruby>僕<rt>ぼく</rt></ruby>はもう何も<ruby>答え<rt>こたえ</rt></ruby>ませんでした。
+            </p>
+            
+            <div class="translation-box">
+                Polisi menanyakan nama dan rumah saya. Saya memberi tahu nama saya, tetapi polisi itu juga melihat nama di sepatu bot dan tidak memercayai saya. Akhirnya, saya dibawa ke kantor polisi dengan menggunakan mobil polisi. Polisi yang lain mengajukan pertanyaan yang sama lagi, tetapi saya sudah tidak menjawab apa-apa lagi.
+            </div>
+            
+            <div class="vocab-section">
+                <div class="vocab-title-inner"><i class="fa-solid fa-list-check"></i> Kosakata Paragraf 4:</div>
+                <div class="table-wrapper">
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th>Kata</th>
+                                <th>Cara Baca</th>
+                                <th>Arti Indonesia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="japanese-word">警官</span></td><td><span class="reading-word">けいかん (keikan)</span></td><td>Petugas polisi</td></tr>
+                            <tr><td><span class="japanese-word">信じて</span></td><td><span class="reading-word">しんじて (shinjite)</span></td><td>Percaya</td></tr>
+                            <tr><td><span class="japanese-word">警察署</span></td><td><span class="reading-word">けいさつしょ (keisatsusho)</span></td><td>Kantor polisi besar</td></tr>
+                            <tr><td><span class="japanese-word">同じ</span></td><td><span class="reading-word">おなじ (onaji)</span></td><td>Sama</td></tr>
+                            <tr><td><span class="japanese-word">質問</span></td><td><span class="reading-word">しつもん (shitsumon)</span></td><td>Pertanyaan</td></tr>
+                            <tr><td><span class="japanese-word">何も</span></td><td><span class="reading-word">なにも (nani mo)</span></td><td>Apa pun (tidak)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="paragraph-card">
+            <span class="paragraph-badge">PARAGRAF 5</span>
+            
+            <p class="japanese-text">
+                ５<ruby>時<rt>ごじ</rt></ruby>ごろやっと<ruby>両親<rt>りょうしん</rt></ruby>が<ruby>来<rt>き</rt></ruby>ました。<ruby>僕<rt>ぼく</rt></ruby>はテレビを<ruby>見<rt>み</rt></ruby>ながら、<ruby>警官<rt>けいかん</rt></ruby>がくれたパンを<ruby>食べ<rt>たべ</rt></ruby>ているところでした。<ruby>両親<rt>りょうしん</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>を<ruby>見て<rt>みて</rt></ruby>、大きな<ruby>声<rt>こえ</rt></ruby>で<ruby>泣い<rt>ない</rt></ruby>てしまいました。<ruby>母<rt>はは</rt></ruby>は<ruby>健<rt>けん</rt></ruby>ちゃんのうちへ<ruby>迎え<rt>むかえ</rt></ruby>に<ruby>行き<rt>い</rt></ruby>ましたが、<ruby>僕<rt>ぼく</rt></ruby>がいなかったので、びっくりしました。それで<ruby>警察<rt>けいさつ</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>したのです。<ruby>両親<rt>りょうしん</rt></ruby>は<ruby>警官<rt>けいかん</rt></ruby>にしかられました。
+            </p>
+            
+            <div class="translation-box">
+                Sekitar jam 5, akhirnya orang tua saya datang. Saat itu saya sedang makan roti yang diberikan oleh polisi sambil menonton televisi. Begitu melihat wajah orang tua saya, saya langsung menangis dengan suara keras. Ibu pergi menjemput ke rumah Ken-chan, tetapi karena saya tidak ada di sana, dia sangat terkejut. Karena itulah dia menghubungi pihak kepolisian. Orang tua saya pun dimarahi oleh polisi.
+            </div>
+            
+            <div class="vocab-section">
+                <div class="vocab-title-inner"><i class="fa-solid fa-list-check"></i> Kosakata Paragraf 5:</div>
+                <div class="table-wrapper">
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th>Kata</th>
+                                <th>Cara Baca</th>
+                                <th>Arti Indonesia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="japanese-word">やっと</span></td><td><span class="reading-word">yatto</span></td><td>Akhirnya</td></tr>
+                            <tr><td><span class="japanese-word">両親</span></td><td><span class="reading-word">りょうしん (ryoushin)</span></td><td>Orang tua</td></tr>
+                            <tr><td><span class="japanese-word">～ながら</span></td><td><span class="reading-word">~ nagara</span></td><td>Sambil ~</td></tr>
+                            <tr><td><span class="japanese-word">大きな声で</span></td><td><span class="reading-word">おおきなこえで (ookina koe de)</span></td><td>Dengan suara keras</td></tr>
+                            <tr><td><span class="japanese-word">迎えに</span></td><td><span class="reading-word">むかえに (mukae ni)</span></td><td>Menjemput</td></tr>
+                            <tr><td><span class="japanese-word">びっくり</span></td><td><span class="reading-word">bikkuri</span></td><td>Terkejut / kaget</td></tr>
+                            <tr><td><span class="japanese-word">しかられました</span></td><td><span class="reading-word">shikararemashita</span></td><td>Dimarahi (pasif)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="paragraph-card">
+            <span class="paragraph-badge">PARAGRAF 6 (PENUTUP)</span>
+            
+            <p class="japanese-text">
+                <ruby>僕<rt>ぼく</rt></ruby>はそれからしばらくパトカーに<ruby>乗っ<rt>のっ</rt></ruby>たことが<ruby>自慢<rt>じまん</rt></ruby>でした。
+            </p>
+            
+            <div class="translation-box">
+                Setelah kejadian itu, untuk beberapa waktu, naik mobil polisi menjadi kebanggaan tersendiri bagi saya.
+            </div>
+            
+            <div class="vocab-section">
+                <div class="vocab-title-inner"><i class="fa-solid fa-list-check"></i> Kosakata Paragraf 6:</div>
+                <div class="table-wrapper">
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th>Kata</th>
+                                <th>Cara Baca</th>
+                                <th>Arti Indonesia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="japanese-word">それから</span></td><td><span class="reading-word">sore kara</span></td><td>Setelah itu</td></tr>
+                            <tr><td><span class="japanese-word">しばらく</span></td><td><span class="reading-word">shibaraku</span></td><td>Beberapa waktu / sementara</td></tr>
+                            <tr><td><span class="japanese-word">自慢</span></td><td><span class="reading-word">じまん (jiman)</span></td><td>Kebanggaan / pamer</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Toggle Show/Hide Furigana
+    function toggleFurigana() {
+        const body = document.getElementById('storyBody');
+        const btn = document.getElementById('toggleFurigana');
+        
+        if (body.classList.contains('hide-furigana')) {
+            body.classList.remove('hide-furigana');
+            btn.innerHTML = '<i class="fa-solid fa-language"></i> Furigana: ON';
+            btn.classList.add('active');
+        } else {
+            body.classList.add('hide-furigana');
+            btn.innerHTML = '<i class="fa-solid fa-language"></i> Furigana: OFF';
+            btn.classList.remove('active');
+        }
+    }
+
+    // Toggle Show/Hide Translations
+    function toggleTranslation() {
+        const boxes = document.querySelectorAll('.translation-box');
+        const btn = document.getElementById('toggleTranslation');
+        let anyHidden = false;
+
+        boxes.forEach(box => {
+            if (!box.classList.contains('show')) {
+                anyHidden = true;
+            }
+        });
+
+        if (anyHidden) {
+            boxes.forEach(box => box.classList.add('show'));
+            btn.innerHTML = '<i class="fa-solid fa-paragraph"></i> Terjemahan: ON';
+            btn.classList.add('active');
+        } else {
+            boxes.forEach(box => box.classList.remove('show'));
+            btn.innerHTML = '<i class="fa-solid fa-paragraph"></i> Terjemahan: OFF';
+            btn.classList.remove('active');
+        }
+    }
+
+    // Toggle Show/Hide Vocabularies
+    function toggleVocab() {
+        const sections = document.querySelectorAll('.vocab-section');
+        const btn = document.getElementById('toggleVocab');
+        let anyHidden = false;
+
+        sections.forEach(sec => {
+            if (!sec.classList.contains('show')) {
+                anyHidden = true;
+            }
+        });
+
+        if (anyHidden) {
+            sections.forEach(sec => sec.classList.add('show'));
+            btn.innerHTML = '<i class="fa-solid fa-book-open"></i> Kosakata: ON';
+            btn.classList.add('active-vocab');
+        } else {
+            sections.forEach(sec => sec.classList.remove('show'));
+            btn.innerHTML = '<i class="fa-solid fa-book-open"></i> Kosakata: OFF';
+            btn.classList.remove('active-vocab');
+        }
+    }
+</script>
+
+</body>
+</html>
